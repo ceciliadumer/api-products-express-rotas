@@ -81,20 +81,14 @@ export async function estatisticaProdutos(req: Request, res: Response): Promise<
     .json({ Total: (await repositorioProduto.listar()).length, valorEmEstoque });
 }
 
-/*function listarProdutos(req: Request, res: Response): void {
-  res.status(httpStatus.ok).json(repositorioProduto.listar());
-}
-*/
-
-
-/* export function buscarProduto(req: Request<{ id: string }>, res: Response): void {
+export async function buscarProduto(req: Request<{ id: string }>, res: Response): Promise<void> {
   const id = lerId(req.params.id);
 
   if (id === undefined) {
     throw new ErroHttp(HttpStatus.badRequest, "Id inválido");
   }
 
-  const produto = repositorioProduto.buscarId(id);
+  const produto = await repositorioProduto.buscar(id);
 
   if (!produto) {
     throw new ErroHttp(HttpStatus.notFound, "Produto não encontrado");
@@ -103,22 +97,22 @@ export async function estatisticaProdutos(req: Request, res: Response): Promise<
   res.status(HttpStatus.ok).json(produto);
 }
 
-export function criarProduto(req: Request, res: Response): void {
+export async function criarProduto(req: Request, res: Response): Promise<void> {
   const corpo: unknown = req.body;
 
   if (!ehProdutoNovo(corpo)) {
     res.status(HttpStatus.badRequest).json({ erro: "Corpo inválido" });
   }
 
-  const novo: Produto = repositorioProduto.criar({
+  const novo: Produto = await repositorioProduto.criar({
     ...(corpo as ProdutoNovo),
     estoque: 0,
   });
 
   res.status(HttpStatus.created).location(`/produtos/${novo.id}`).json(novo);
-} */
+} 
 
-export function substituirProduto(req: Request<{ id: string }>, res: Response) {
+export async function substituirProduto(req: Request<{ id: string }>, res: Response): Promise<void> {
   const idProduto = lerId(req.params.id);
   const corpo: unknown = req.body;
 
@@ -130,7 +124,7 @@ export function substituirProduto(req: Request<{ id: string }>, res: Response) {
     throw new ErroHttp(HttpStatus.invalidEntity, 'corpo inválido');
   }
 
-  const produto = repositorioProduto.substituir(idProduto, corpo);
+  const produto = await repositorioProduto.substituir(idProduto, corpo);
 
   if (!produto) {
     throw new ErroHttp(HttpStatus.notFound, 'produto não encontrado');
@@ -138,7 +132,7 @@ export function substituirProduto(req: Request<{ id: string }>, res: Response) {
   res.status(HttpStatus.ok).json(produto);
 }
 
-export function atualizarProduto(req: Request<{ id: string }>, res: Response): void {
+export async function atualizarProduto(req: Request<{ id: string }>, res: Response): Promise<void> {
     const id = lerId(req.params.id);
     const body: unknown = req.body;
 
@@ -150,7 +144,7 @@ export function atualizarProduto(req: Request<{ id: string }>, res: Response): v
         throw new ErroHttp(HttpStatus.invalidEntity, 'Corpo inválido');
     }
 
-    const produtoAtualizado = repositorioProduto.atualizar(id, body);
+    const produtoAtualizado = await repositorioProduto.atualizar(id, body);
 
     if (!produtoAtualizado) {
         throw new ErroHttp(HttpStatus.notFound, 'Produto não encontrado');
@@ -159,14 +153,14 @@ export function atualizarProduto(req: Request<{ id: string }>, res: Response): v
     res.status(HttpStatus.ok).json(produtoAtualizado);
 }
 
-export function remover(req: Request<{ id: string }>, res: Response): void {
+export async function remover(req: Request<{ id: string }>, res: Response): Promise<void> {
   const id = lerId(req.params.id);
 
   if (!id) {
     throw new ErroHttp(HttpStatus.badRequest, 'Id inválido');
   }
 
-  if (!repositorioProduto.remover(id)) {
+  if (!await repositorioProduto.remover(id)) {
     throw new ErroHttp(HttpStatus.notFound, 'produto não encontrado');
   }
 
