@@ -28,7 +28,7 @@ export function obterId(req:RequisicaoComId):number {
     return id;
 }
 
-export function listarProdutos(req: Request, res: Response): void {
+export  async function listarProdutos(req: Request, res: Response): Promise<void> {
   const pagina = lerInteiro(req.query.pagina, 1);
   const limite = lerInteiro(req.query.limite, 10);
   const precoMin = lerNumero(req.query.precoMin);
@@ -57,7 +57,7 @@ export function listarProdutos(req: Request, res: Response): void {
     throw new ErroHttp(HttpStatus.badRequest, 'emEstoque deve ser boolean')
   }
 
-  const resultado = repositorioProduto.pesquisar({
+  const resultado = await repositorioProduto.pesquisar({
     busca: lerTexto(req.query.busca),
     precoMin,
     precoMax,
@@ -72,13 +72,13 @@ export function listarProdutos(req: Request, res: Response): void {
 }
 
 
-export function estatisticaProdutos(req: Request, res: Response): void {
-  const valorEmEstoque = repositorioProduto
-    .listar()
+export async function estatisticaProdutos(req: Request, res: Response): Promise<void> {
+  const valorEmEstoque = (await repositorioProduto
+    .listar())
     .reduce((total, produto) => total + produto.preco * produto.estoque, 0);
   res
     .status(HttpStatus.ok)
-    .json({ Total: repositorioProduto.listar().length, valorEmEstoque });
+    .json({ Total: (await repositorioProduto.listar()).length, valorEmEstoque });
 }
 
 /*function listarProdutos(req: Request, res: Response): void {
@@ -87,7 +87,7 @@ export function estatisticaProdutos(req: Request, res: Response): void {
 */
 
 
-export function buscarProduto(req: Request<{ id: string }>, res: Response): void {
+/* export function buscarProduto(req: Request<{ id: string }>, res: Response): void {
   const id = lerId(req.params.id);
 
   if (id === undefined) {
@@ -116,7 +116,7 @@ export function criarProduto(req: Request, res: Response): void {
   });
 
   res.status(HttpStatus.created).location(`/produtos/${novo.id}`).json(novo);
-}
+} */
 
 export function substituirProduto(req: Request<{ id: string }>, res: Response) {
   const idProduto = lerId(req.params.id);

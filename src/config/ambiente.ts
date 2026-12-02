@@ -34,5 +34,5 @@ export const ambiente = {
     nodeEnv,
     emProducao: nodeEnv === 'production',
     limiteCorpo: process.env.LIMITE_CORPO ?? '100mb',
-
+    databaseUrl: obrigatoria('DATABASE_URL'),
 }

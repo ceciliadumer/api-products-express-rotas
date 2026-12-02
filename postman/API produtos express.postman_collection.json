@@ -1,0 +1,363 @@
+{
+  "info": {
+    "_postman_id": "f1d6dbc4-f740-4b45-adee-87c9cde46181",
+    "name": "API produtos express",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57273326",
+    "_collection_link": "https://go.postman.co/collection/57273326-f1d6dbc4-f740-4b45-adee-87c9cde46181?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "/produtos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Fone de Gatinho\",\r\n  \"preco\": 250,\r\n  \"estoque\": 30,\r\n  \"descricao\": \"<3\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/produtos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos/id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos/6",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos",
+            "6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos/id",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Notebook DeGatinholl\",\r\n  \"preco\": 4500,\r\n  \"estoque\": 15,\r\n  \"descricao\": \"Notebook atualizado <3\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/produtos/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos?busca=notebook",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos?busca=notebook",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos"
+          ],
+          "query": [
+            {
+              "key": "busca",
+              "value": "notebook"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos?precoMin=100&precoMax=1000",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos?precoMin=100&precoMax=1000",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos"
+          ],
+          "query": [
+            {
+              "key": "precoMin",
+              "value": "100"
+            },
+            {
+              "key": "precoMax",
+              "value": "1000"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos?ordem=preco&direcao=asc",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos?ordem=preco&direcao=asc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos"
+          ],
+          "query": [
+            {
+              "key": "ordem",
+              "value": "preco"
+            },
+            {
+              "key": "direcao",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos?pagina=1&limite=5",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos?pagina=1&limite=5",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos"
+          ],
+          "query": [
+            {
+              "key": "pagina",
+              "value": "1"
+            },
+            {
+              "key": "limite",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos/1",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"preco\": 350\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/produtos/6",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos",
+            "6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "/produtos/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Fone de Gatinho\",\r\n  \"preco\": 250,\r\n  \"estoque\": 30,\r\n  \"descricao\": \"<3\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/produtos/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ID inválido",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos/abc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos",
+            "abc"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ID inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos/999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Corpo Inválido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/produtos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tipo incorreto",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\"oi\"",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/produtos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ID Inexistente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/produtos/999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "produtos",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
