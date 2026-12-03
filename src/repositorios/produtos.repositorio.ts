@@ -23,6 +23,12 @@ export async function buscar(id: number): Promise<Produto | undefined> {
   return registro ? paraProduto(registro) : undefined;
 }
 
+export async function buscarPorNome(nome: string): Promise<Produto | undefined> {
+  const registro = await prisma.produto.findFirst({ where: { nome } });
+  return registro ? paraProduto(registro) : undefined;
+}
+
+
 export async function criar(dados: ProdutoNovo): Promise<Produto> {
   const registro = await prisma.produto.create({
     data: {

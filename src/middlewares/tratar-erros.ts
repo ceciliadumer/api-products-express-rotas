@@ -1,7 +1,18 @@
 import { NextFunction, Request, Response } from "express";
-import { ErroHttp } from "./erros/erro-http";
+import { ErroHttp } from "../erros/erro-http";
 import { HttpStatus } from "../tipos/http";
 import { ambiente } from '../config/ambiente';
+import { ErroNegocio, TipoErroNegocio } from '../erros/erro-negocio';
+
+
+
+// Tradução dos erros de negócio para HTTP
+const STATUS_POR_TIPO: Record<TipoErroNegocio, HttpStatus> = {
+    'nao-encontrado': HttpStatus.notFound,
+    'conflito': HttpStatus.internalError,
+    'regra-violada': HttpStatus.badRequest,
+};
+
 
 export function tratarErros(erro: unknown, req: Request, res: Response, next: NextFunction): void {
 
@@ -12,6 +23,12 @@ export function tratarErros(erro: unknown, req: Request, res: Response, next: Ne
 
     if (erro instanceof ErroHttp) {
         res.status(erro.status).json({ erro: erro.message });
+        return;
+    }
+
+    //1b. Erros de negócio, vindos dos services
+    if (erro instanceof ErroNegocio) {
+        res.status(STATUS_POR_TIPO[erro.tipo]).json({ erro: erro.message });
         return;
     }
 

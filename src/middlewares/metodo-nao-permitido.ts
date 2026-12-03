@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { ErroHttp } from "./erros/erro-http";
+import { ErroHttp } from "../erros/erro-http";
 import { HttpStatus } from "../tipos/http";
 
 export function metodoNaoPermitido(req:Request, res:Response):void {

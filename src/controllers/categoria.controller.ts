@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import * as repositorio from '../repositorios/categoria.repositorio';
 import { HttpStatus } from "../tipos/http";
 import { lerId, lerInteiro, lerTexto } from "../validacao/produto.validacao";
-import { ErroHttp } from "../middlewares/erros/erro-http";
+import { ErroHttp } from "../erros/erro-http";
 import { unlink } from "node:fs";
 import { ehCategoriaNova } from "../validacao/categoria.validacao";
 import { Categoria, FiltroCategoria } from "../tipos/categoria";

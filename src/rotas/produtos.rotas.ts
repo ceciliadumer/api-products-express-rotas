@@ -4,17 +4,17 @@ import {metodoNaoPermitido} from '../middlewares/metodo-nao-permitido'
 
 export const produtosRotas = Router();
 
-produtosRotas.get('/estatisticas', controller.estatisticaProdutos);
+produtosRotas.get('/estatisticas', controller.estatisticas);
 
 
 produtosRotas.route('/')
-.get(controller.listarProdutos)
-.post(controller.criarProduto)
+.get(controller.listar)
+.post(controller.criar)
 .all(metodoNaoPermitido);
 
 produtosRotas.route('/:id')
-.get(controller.buscarProduto)
-.patch(controller.atualizarProduto)
-.put(controller.substituirProduto)
+.get(controller.buscar)
+.patch(controller.atualizar)
+.put(controller.substituir)
 .delete(controller.remover)
 .all(metodoNaoPermitido)
